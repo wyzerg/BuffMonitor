@@ -1,0 +1,9 @@
+## Interface: 11502
+## Title: BuffMonitor
+## Notes: Monitor specific buffs and display countdown on screen
+## Notes-zhCN: 监控指定Buff，屏幕显示进度条+倒计时提醒
+## Author: 王狗子 (哈霍兰-王狗子/哈霍兰-王思聪)
+## Version: 1.0
+## SavedVariables: BuffMonitorDB
+
+BuffMonitor.lua
