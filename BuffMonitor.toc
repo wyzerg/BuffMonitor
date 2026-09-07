@@ -1,4 +1,4 @@
-## Interface: 11502
+## Interface: 11509
 ## Title: BuffMonitor
 ## Notes: Monitor specific buffs and display countdown on screen
 ## Notes-zhCN: 监控指定Buff，屏幕显示进度条+倒计时提醒

@@ -254,14 +254,16 @@ local function ScanBuffs()
         -- Debug mode: output all buffs
         if BM_Debug then
             local remaining = expirationTime and (expirationTime - GetTime()) or 0
+            local idText = spellId and tostring(spellId) or "|cffff0000nil|r"
+            local isMonitored = (spellId and BM_MonitoredBuffs[spellId]) and "|cff00ff00[监控中]|r" or ""
             DEFAULT_CHAT_FRAME:AddMessage(string.format(
-                "|cff00ff00[BuffMonitor Debug]|r ID: |cffff8800%d|r | %s | 剩余: %.1f秒 | 持续: %.1f秒",
-                spellId or 0, name, remaining, duration or 0
+                "|cff00ff00[BM Debug]|r %s ID: |cffff8800%s|r | %s | %.1f秒 / %.1f秒",
+                isMonitored, idText, name, remaining, duration or 0
             ))
         end
 
-        -- Check if this is a monitored buff
-        if spellId and BM_MonitoredBuffs[spellId] then
+        -- Check if this is a monitored buff (by ID)
+        if spellId and spellId > 0 and BM_MonitoredBuffs[spellId] then
             foundBuffs[spellId] = {
                 name = name,
                 icon = icon,
@@ -383,7 +385,13 @@ local function AddMonitoredBuff(spellId)
         if BuffMonitorDB then
             BuffMonitorDB.buffs[spellId] = true
         end
-        DEFAULT_CHAT_FRAME:AddMessage("|cff00ff00[BuffMonitor]|r 已添加监控 Buff ID: " .. spellId)
+        -- Try to get spell name for better feedback
+        local spellName = GetSpellInfo(spellId)
+        if spellName then
+            DEFAULT_CHAT_FRAME:AddMessage("|cff00ff00[BuffMonitor]|r 已添加监控: |cffffd700" .. spellName .. "|r (ID: " .. spellId .. ")")
+        else
+            DEFAULT_CHAT_FRAME:AddMessage("|cff00ff00[BuffMonitor]|r 已添加监控 Buff ID: " .. spellId .. " |cffff8800(未知法术名称，但不影响监控)|r")
+        end
         ScanBuffs()
         return true
     end
